@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "爆款雷达 · Temu 选品",
+  "description": "记录 Temu 商品销量，按日对比变化，设置复查提醒并导出带主图的 Excel。支持手动录入和读取页面已显示的销量。",
+  "version": "1.4.0",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "alarms"
+  ],
+  "optional_permissions": [
+    "notifications"
+  ],
+  "optional_host_permissions": [
+    "https://*.kwcdn.com/*",
+    "https://*.temu.com/*",
+    "https://*.temuimg.com/*"
+  ],
+  "action": {
+    "default_title": "打开爆款雷达"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.temu.com/*"
+      ],
+      "js": [
+        "engine.js",
+        "capture.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "radar16.png",
+    "48": "radar48.png",
+    "128": "radar128.png"
+  }
+}

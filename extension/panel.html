@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>爆款雷达 · Temu 选品</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap top"><div class="brand"><svg viewBox="0 0 40 40" width="36" height="36"><rect width="40" height="40" rx="12" fill="#075f52"/><g fill="none" stroke="#abf3ce" stroke-width="2.3" stroke-linecap="round"><path d="M31 20a11 11 0 1 1-11-11m6 11a6 6 0 1 1-6-6M20 20l9-9"/></g><circle fill="#ffcf6d" cx="29.5" cy="10.5" r="3"/></svg>爆款雷达 <small>TEMU</small></div>
+<div class="actions"><button id="rules" class="bare">识别规则</button><button id="export" class="bare" title="只导出当前筛选结果">导出 CSV</button><button id="wide" class="bare" hidden>展开 ↗</button></div></div></header>
+<main class="wrap">
+<div class="title"><div><h1>潜力款追踪</h1><p id="intro"></p></div><div class="actions"><button id="scanAll" hidden>扫已开商品</button><button id="import">批量导入</button><button id="add" class="primary">＋ 录入商品</button></div></div>
+<section class="review">
+<div class="row"><div><b id="trackingCount">我的追踪</b><small id="reminderInfo"></small></div><button id="reminder" hidden>提醒设置</button></div>
+<div class="actions"><button id="dueOnly" aria-pressed="false">待复查</button><button id="photos" hidden>补主图</button><button id="exportExcel" class="primary" title="导出全部追踪，含主图、按日对比和历史">↓ 导出追踪 Excel</button></div>
+</section>
+<div class="capture" id="capture" hidden><div><b id="scanState">正在识别当前商品…</b><div id="scanTip"></div></div><button id="scan">重新识别</button></div>
+<div class="columns"><section id="detail" class="card"></section>
+<section class="card list"><div class="listHead"><div class="row"><h2 id="listTitle">我的追踪</h2><div class="switch"><button id="timeline" class="active">每日对比</button><button id="overview">销量概览</button></div></div>
+<div class="filters" id="filters"></div><div class="row tools"><input type="search" id="search" placeholder="搜索款式或商品 ID" aria-label="搜索款式或商品 ID"><select id="order" aria-label="排序"><option value="smart">按起量信号</option><option value="day">按单日增速</option><option value="week">按整周增速</option><option value="volume">按周销量</option><option value="time">按记录时间</option></select></div></div>
+<div id="dayTools" class="row"><select id="metric" aria-label="按日展示指标"><option value="d">每日销量</option><option value="t">累计销量</option><option value="w">近 7 天销量</option><option value="m">近 30 天销量</option></select><small>同日取最后一次 · 最新在左</small></div>
+<div id="summaryHead" class="thead line" hidden><span>商品</span><span>日销</span><span>周销</span><span>月销</span><span>日速比</span><span>信号</span></div><div id="rows"></div>
+<div class="hint" id="foot"></div></section></div>
+<footer>数据保存在当前浏览器。起量信号仅用于安排复查顺序，不代表未来销量或利润。</footer>
+</main>
+<dialog id="dialog"><div class="row dialogHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭" class="bare">✕</button></div><div id="body"></div><div class="row dialogFoot"><span id="feedback"></span><button id="confirm" class="primary">保存</button></div></dialog>
+<div id="toast" hidden role="status"></div>
+<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+<script src="engine.js"></script><script src="daily.js"></script><script src="images.js"></script><script src="excel.js"></script><script src="panel.js"></script></body></html>
